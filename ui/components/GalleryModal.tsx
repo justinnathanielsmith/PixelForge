@@ -95,11 +95,12 @@ const GalleryModal: React.FC<GalleryModalProps> = ({ isOpen, onClose, history, a
       const zip = new JSZip();
       const selectedArts = history.filter(a => selectedIds.has(a.id));
 
-      for (const art of selectedArts) {
+      // ⚡ Bolt Optimization: Fetch and process all selected image blobs in parallel
+      await Promise.all(selectedArts.map(async (art) => {
         const response = await fetch(art.imageUrl);
         const blob = await response.blob();
         zip.file(`asset_${art.id}.png`, blob);
-      }
+      }));
 
       const content = await zip.generateAsync({ type: 'blob' });
       const link = document.createElement('a');
