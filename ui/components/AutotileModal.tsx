@@ -174,7 +174,7 @@ const AutotileModal: React.FC<AutotileModalProps> = ({ isOpen, onClose, activeAr
                <span className="text-[10px] text-stone-500 font-mono">3x3 Blob Connectivity Test</span>
              </div>
            </div>
-           <button onClick={onClose} aria-label="Close Autotile Modal" className="text-stone-500 hover:text-red-400 text-2xl leading-none transition-colors">×</button>
+           <button onClick={onClose} aria-label="Close Autotile Modal" className="text-stone-500 hover:text-red-400 text-2xl leading-none transition-colors"><span aria-hidden="true">×</span></button>
         </div>
 
         {/* Viewport */}

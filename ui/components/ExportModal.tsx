@@ -60,7 +60,7 @@ const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, activeArt, s
        <div className="w-full max-w-2xl fantasy-card bg-stone-900 flex flex-col shadow-2xl border-amber-900/50 max-h-[90vh]">
           <div className="flex items-center justify-between p-4 border-b border-stone-800 bg-stone-950">
              <h2 className="fantasy-font text-sm text-amber-500 uppercase tracking-widest flex items-center gap-2"><span>📦</span> Export Manifest</h2>
-             <button onClick={onClose} aria-label="Close Export Modal" className="text-stone-500 hover:text-red-400 text-2xl leading-none transition-colors">×</button>
+             <button onClick={onClose} aria-label="Close Export Modal" className="text-stone-500 hover:text-red-400 text-2xl leading-none transition-colors"><span aria-hidden="true">×</span></button>
           </div>
           
           <div role="tablist" aria-label="Export Formats" className="flex bg-stone-950 border-b border-stone-800 overflow-x-auto custom-scrollbar">
