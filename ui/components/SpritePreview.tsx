@@ -326,9 +326,18 @@ const SpritePreview: React.FC<SpritePreviewProps> = memo(({
     ctx.save();
     ctx.strokeStyle = 'rgba(34, 211, 238, 0.7)';
     ctx.lineWidth = 2;
+
+    // Performance Optimization: Map joints by ID for O(1) lookup
+    // This reduces the complexity of bone rendering from O(B * J) to O(B + J)
+    const jointMap = new Map();
+    for (let i = 0; i < skeleton.joints.length; i++) {
+      const joint = skeleton.joints[i];
+      jointMap.set(joint.id, joint);
+    }
+
     skeleton.bones.forEach(bone => {
-      const from = skeleton.joints.find(j => j.id === bone.from);
-      const to = skeleton.joints.find(j => j.id === bone.to);
+      const from = jointMap.get(bone.from);
+      const to = jointMap.get(bone.to);
       if (from && to) {
         ctx.beginPath();
         ctx.moveTo(dx + (from.x / 100) * dw, dy + (from.y / 100) * dh);

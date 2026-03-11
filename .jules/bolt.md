@@ -9,3 +9,7 @@
 ## 2024-05-24 - [List Rendering Performance in Modals]
 **Learning:** `GalleryModal` rendered large lists of `GeneratedArt` items without memoization. Passing inline arrow functions to `onClick` caused all items to re-render on any state change (like selection).
 **Action:** Always extract list items into `React.memo` components and use `useCallback` for handlers when rendering large lists, especially in interactive modals.
+
+## $(date +%Y-%m-%d) - [O(N) Lookups in Canvas Render Loop]
+**Learning:** `drawSkeleton` inside `SpritePreview.tsx` was looking up joints in an array using `Array.find` for *every* bone on *every* frame inside `requestAnimationFrame`. This O(B * J) nested loop was creating unnecessary overhead.
+**Action:** When working inside hot paths like a Canvas `renderFrame` loop, always map arrays to `Map`s for O(1) lookups beforehand if frequent ID lookups are required.
