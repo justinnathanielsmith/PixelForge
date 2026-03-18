@@ -199,8 +199,13 @@ const AppContent: React.FC = () => {
                     )}
                  </div>
 
-                 <button type="submit" disabled={genState === GenerationState.GENERATING || !prompt.trim() || (isSpriteSheet && selectedActions.length === 0)} className="w-full py-4 fantasy-btn bg-red-800 text-red-50 hover:bg-red-700 disabled:opacity-50 transition-all shadow-[0_0_15px_rgba(153,27,27,0.3)] hover:shadow-[0_0_20px_rgba(153,27,27,0.5)]">
-                    {genState === GenerationState.GENERATING ? 'TRANSMUTING...' : 'SUMMON ENTITY'}
+                 <button type="submit" disabled={genState === GenerationState.GENERATING || !prompt.trim() || (isSpriteSheet && selectedActions.length === 0)} aria-busy={genState === GenerationState.GENERATING} className="w-full py-4 fantasy-btn bg-red-800 text-red-50 hover:bg-red-700 disabled:opacity-50 transition-all shadow-[0_0_15px_rgba(153,27,27,0.3)] hover:shadow-[0_0_20px_rgba(153,27,27,0.5)] flex items-center justify-center gap-3">
+                    {genState === GenerationState.GENERATING ? (
+                      <>
+                        <span className="w-5 h-5 border-2 border-red-200 border-t-transparent rounded-full animate-spin" />
+                        <span>TRANSMUTING...</span>
+                      </>
+                    ) : 'SUMMON ENTITY'}
                  </button>
               </form>
             </section>
@@ -223,22 +228,28 @@ const AppContent: React.FC = () => {
                           <p className="text-xs text-stone-400 font-serif leading-relaxed">{errorMessage || "Unknown anomaly encountered."}</p>
                         </div>
                      </div>
+                   ) : activeArt ? (
+                     <SpritePreview
+                        activeArt={activeArt}
+                        settings={animationSettings}
+                        style={activeArt.style}
+                        isBatch={activeArt.type === 'batch'}
+                        onUpdateArt={handleUpdateArt}
+                        onUpdateSettings={updateSettings}
+                        normalMapUrl={activeArt.normalMapUrl}
+                        onGenerateNormalMap={actions.generateNormalMap}
+                        skeleton={activeArt.skeleton}
+                        onGenerateSkeleton={actions.generateSkeleton}
+                        isGenerating={isExporting}
+                     />
                    ) : (
-                     activeArt && (
-                       <SpritePreview 
-                          activeArt={activeArt} 
-                          settings={animationSettings} 
-                          style={activeArt.style} 
-                          isBatch={activeArt.type === 'batch'}
-                          onUpdateArt={handleUpdateArt}
-                          onUpdateSettings={updateSettings}
-                          normalMapUrl={activeArt.normalMapUrl}
-                          onGenerateNormalMap={actions.generateNormalMap}
-                          skeleton={activeArt.skeleton}
-                          onGenerateSkeleton={actions.generateSkeleton}
-                          isGenerating={isExporting} 
-                       />
-                     )
+                     <div className="flex flex-col items-center justify-center text-center p-8 space-y-4 animate-in fade-in duration-500">
+                        <div className="text-6xl grayscale opacity-20">🔮</div>
+                        <div className="space-y-2 max-w-sm">
+                           <h3 className="fantasy-font text-amber-600/50 uppercase tracking-widest text-lg">The Forge Slumbers</h3>
+                           <p className="text-xs text-stone-500 font-serif leading-relaxed">Inscribe an entity description in the Grimoire and begin the summoning ritual to manifest your first asset.</p>
+                        </div>
+                     </div>
                    )}
                 </div>
              </div>

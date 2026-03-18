@@ -60,7 +60,7 @@ self.onmessage = async (e: MessageEvent) => {
         }
 
         gif.finish();
-        const blob = new Blob([gif.bytes()], { type: 'image/gif' });
+        const blob = new Blob([gif.bytes() as any], { type: 'image/gif' });
         self.postMessage({ type: 'SUCCESS', payload: blob });
         break;
       }
