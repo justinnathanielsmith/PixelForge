@@ -42,6 +42,7 @@ const Toast: React.FC<{ toast: ToastMessage }> = ({ toast }) => {
     <div 
       role="button"
       tabIndex={0}
+      aria-label={`Close notification: ${toast.title}. ${toast.message || ''}`}
       onClick={() => dismiss(toast.id)}
       onKeyDown={handleKeyDown}
       className={`max-w-xs w-full bg-[#1c1917] border-2 ${borderColor} ${glowColor} p-3 cursor-pointer animate-in slide-in-from-right-full fade-in duration-300 relative group overflow-hidden text-left`}
