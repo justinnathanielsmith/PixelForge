@@ -83,9 +83,10 @@ describe('Object URL Revocation', () => {
       updateSettings: mockUpdateSettings
     }));
 
+    const dummyBlob = new Blob(['dummy content']);
     const dummyUrl = 'blob:http://localhost/dummy-asset';
-    mockCreateObjectURL.mockReturnValue(dummyUrl); // Not strictly needed as orchestrator returns the URL
-    (orchestrator.exportAsset as any).mockResolvedValue(dummyUrl);
+    mockCreateObjectURL.mockReturnValue(dummyUrl);
+    (orchestrator.exportAsset as any).mockResolvedValue(dummyBlob);
 
     const activeArt = { id: '1', prompt: 'test' } as GeneratedArt;
 
@@ -106,8 +107,10 @@ describe('Object URL Revocation', () => {
 
     const { result } = renderHook(() => usePixelForge());
 
+    const dummyBlob = new Blob(['dummy content']);
     const dummyUrl = 'blob:http://localhost/dummy-project';
-    (orchestrator.exportProjectFile as any).mockResolvedValue(dummyUrl);
+    mockCreateObjectURL.mockReturnValue(dummyUrl);
+    (orchestrator.exportProjectFile as any).mockResolvedValue(dummyBlob);
 
     await act(async () => {
       await result.current.actions.exportProject();

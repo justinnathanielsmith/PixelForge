@@ -143,7 +143,8 @@ export const useForgeGenerator = ({ settings, addArt, updateArt, updateSettings 
     setIsExporting(true);
     whisper("Export Started", `Preparing ${mode.toUpperCase()} manifest...`, "info");
     try {
-      const url = await orchestrator.exportAsset(activeArt, settings, mode, options);
+      const result = await orchestrator.exportAsset(activeArt, settings, mode, options);
+      const url = typeof result === 'string' ? result : URL.createObjectURL(result);
       const link = document.createElement('a');
       link.href = url;
       if (mode === 'mobile') {
@@ -156,7 +157,9 @@ export const useForgeGenerator = ({ settings, addArt, updateArt, updateSettings 
         link.download = mode === 'aseprite' ? `pxl_flux_${activeArt.id}.json` : `pxl_export.${mode === 'video' ? 'webm' : mode}`;
       }
       link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 100);
+      if (typeof result !== 'string') {
+        setTimeout(() => URL.revokeObjectURL(url), 100);
+      }
       whisper("Export Complete", "Asset manifest successfully manifested.", "success");
     } catch (error) {
       console.error("Export failed", error);

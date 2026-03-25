@@ -76,12 +76,10 @@ describe('ExportService - exportToSvg', () => {
 
     const result = await exportService.exportToSvg('test-url', settings, style);
 
-    expect(result).toContain('blob:');
+    expect(result).toBeInstanceOf(Blob);
 
-    // Verify the content of the blob passed to createObjectURL
-    const createObjectUrlMock = global.URL.createObjectURL as any;
-    const blob = createObjectUrlMock.mock.calls[0][0];
-    const svgContent = await blob.text();
+    // Verify the content of the blob directly
+    const svgContent = await result.text();
 
     // Verify SVG structure
     expect(svgContent).toContain(`<svg width="${width}" height="${height}"`);
