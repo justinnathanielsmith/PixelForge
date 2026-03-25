@@ -102,7 +102,8 @@ export const usePixelForge = () => {
 
   const exportProject = async () => {
     try {
-      const url = await orchestrator.exportProjectFile();
+      const blob = await orchestrator.exportProjectFile();
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
       link.download = `project_${Date.now()}.forge`;

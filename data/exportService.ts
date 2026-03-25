@@ -60,7 +60,7 @@ export class ExportService {
     return canvas.toDataURL('image/png');
   }
 
-  async exportToSvg(imageUrl: string, settings: AnimationSettings, style: PixelStyle): Promise<string> {
+  async exportToSvg(imageUrl: string, settings: AnimationSettings, style: PixelStyle): Promise<Blob> {
     const img = await imageProcessingService.loadImage(imageUrl);
     const { cols, rows } = settings;
     const { width: frameW, height: frameH } = imageProcessingService.getFrameDimensions(settings);
@@ -129,32 +129,27 @@ export class ExportService {
     }
 
     const svgContent = `<svg width="${finalW}" height="${finalH}" viewBox="0 0 ${finalW} ${finalH}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">${rects.join('')}</svg>`;
-    const blob = new Blob([svgContent], { type: 'image/svg+xml' });
-    return URL.createObjectURL(blob);
+    return new Blob([svgContent], { type: 'image/svg+xml' });
   }
 
-  async exportMobileBundle(art: GeneratedArt, settings: AnimationSettings, options?: { adaptiveIcons?: boolean, useWebp?: boolean }): Promise<string> {
-    const blob = await this.runWorkerTask('EXPORT_MOBILE', { art, settings, ...options });
-    return URL.createObjectURL(blob);
+  async exportMobileBundle(art: GeneratedArt, settings: AnimationSettings, options?: { adaptiveIcons?: boolean, useWebp?: boolean }): Promise<Blob> {
+    return await this.runWorkerTask('EXPORT_MOBILE', { art, settings, ...options });
   }
   
-  async exportLittleKTAtlas(art: GeneratedArt, settings: AnimationSettings): Promise<string> {
-    const blob = await this.runWorkerTask('EXPORT_ATLAS', { art, settings });
-    return URL.createObjectURL(blob);
+  async exportLittleKTAtlas(art: GeneratedArt, settings: AnimationSettings): Promise<Blob> {
+    return await this.runWorkerTask('EXPORT_ATLAS', { art, settings });
   }
 
-  async exportAsepriteData(art: GeneratedArt, settings: AnimationSettings): Promise<string> {
+  async exportAsepriteData(art: GeneratedArt, settings: AnimationSettings): Promise<Blob> {
     const metadata = generateAsepriteMetadata(art, settings);
-    const blob = new Blob([metadata], { type: 'application/json' });
-    return URL.createObjectURL(blob);
+    return new Blob([metadata], { type: 'application/json' });
   }
 
-  async exportToGif(imageUrl: string, settings: AnimationSettings, style: PixelStyle): Promise<string> {
-    const blob = await this.runWorkerTask('EXPORT_GIF', { imageUrl, settings, style });
-    return URL.createObjectURL(blob);
+  async exportToGif(imageUrl: string, settings: AnimationSettings, style: PixelStyle): Promise<Blob> {
+    return await this.runWorkerTask('EXPORT_GIF', { imageUrl, settings, style });
   }
 
-  async exportToVideo(imageUrl: string, settings: AnimationSettings, style: PixelStyle): Promise<string> {
+  async exportToVideo(imageUrl: string, settings: AnimationSettings, style: PixelStyle): Promise<Blob> {
     const pngUrl = await this.exportToPng(imageUrl, settings, style);
     const processedSpriteSheet = await imageProcessingService.loadImage(pngUrl);
     
@@ -185,7 +180,7 @@ export class ExportService {
     mediaRecorder.ondataavailable = (e) => chunks.push(e.data);
 
     return new Promise((resolve) => {
-      mediaRecorder.onstop = () => resolve(URL.createObjectURL(new Blob(chunks, { type: 'video/webm' })));
+      mediaRecorder.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
       mediaRecorder.start();
 
       let frame = 0;

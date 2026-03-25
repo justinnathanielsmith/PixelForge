@@ -109,7 +109,7 @@ export class PixelForgeOrchestrator {
     settings: AnimationSettings,
     mode: 'gif' | 'video' | 'png' | 'aseprite' | 'mobile' | 'atlas' | 'svg',
     options?: any
-  ): Promise<string> {
+  ): Promise<string | Blob> {
     switch (mode) {
       case 'png':
         return await exportService.exportToPng(art.imageUrl, settings, art.style);
@@ -142,10 +142,9 @@ export class PixelForgeOrchestrator {
     await pixelRepository.saveSession(state);
   }
 
-  async exportProjectFile(): Promise<string> {
+  async exportProjectFile(): Promise<Blob> {
     const data = await pixelRepository.exportProject();
-    const blob = new Blob([data], { type: 'application/json' });
-    return URL.createObjectURL(blob);
+    return new Blob([data], { type: 'application/json' });
   }
 
   async importProjectFile(json: string): Promise<{ history: GeneratedArt[], settings: AnimationSettings | null, prompt: string }> {
