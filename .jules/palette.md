@@ -1,0 +1,3 @@
+## 2025-02-24 - Explicit ARIA Labels for Role Buttons Override Inner Content
+**Learning:** Adding `aria-label` to a container with `role="button"` overrides its accessible name entirely. Screen readers will read the `aria-label` and mask the inner text content. This can harm accessibility if the content (like a toast notification message) is lost.
+**Action:** When adding `aria-label` to a container that also has text content that must be read (like notifications), ensure the `aria-label` dynamically includes the message itself (e.g. `aria-label={\`Close notification: \${toast.title}. \${toast.message}\`}`). Alternatively, use a visually hidden screen-reader-only (`sr-only`) text span instead of `aria-label`.
