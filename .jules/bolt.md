@@ -9,3 +9,7 @@
 ## 2024-05-24 - [List Rendering Performance in Modals]
 **Learning:** `GalleryModal` rendered large lists of `GeneratedArt` items without memoization. Passing inline arrow functions to `onClick` caused all items to re-render on any state change (like selection).
 **Action:** Always extract list items into `React.memo` components and use `useCallback` for handlers when rendering large lists, especially in interactive modals.
+
+## 2024-05-24 - [Normal Map Lighting Bottleneck]
+**Learning:** The lighting calculation loop for normal maps in `SpritePreview.tsx` was a major bottleneck because it used expensive modulo `%` and division `/` operations per-pixel to compute coordinates. Additionally, it redundantly clamped values using `Math.min(255, ...)` when updating `Uint8ClampedArray`, and performed unnecessary lighting calculations for pixels outside the light's falloff radius.
+**Action:** Manually track `px` and `py` in tight canvas iteration loops instead of calculating from index. Calculate and test against a squared distance (`distanceSq`) for early exits before performing expensive vector math. Rely on `Uint8ClampedArray`'s native clamping to avoid explicit `Math.min`/`Math.max` calls per channel.
