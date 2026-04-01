@@ -199,8 +199,15 @@ const AppContent: React.FC = () => {
                     )}
                  </div>
 
-                 <button type="submit" disabled={genState === GenerationState.GENERATING || !prompt.trim() || (isSpriteSheet && selectedActions.length === 0)} className="w-full py-4 fantasy-btn bg-red-800 text-red-50 hover:bg-red-700 disabled:opacity-50 transition-all shadow-[0_0_15px_rgba(153,27,27,0.3)] hover:shadow-[0_0_20px_rgba(153,27,27,0.5)]">
-                    {genState === GenerationState.GENERATING ? 'TRANSMUTING...' : 'SUMMON ENTITY'}
+                 <button type="submit" aria-busy={genState === GenerationState.GENERATING} disabled={genState === GenerationState.GENERATING || !prompt.trim() || (isSpriteSheet && selectedActions.length === 0)} className="w-full py-4 fantasy-btn bg-red-800 text-red-50 hover:bg-red-700 disabled:opacity-50 transition-all shadow-[0_0_15px_rgba(153,27,27,0.3)] hover:shadow-[0_0_20px_rgba(153,27,27,0.5)] flex items-center justify-center gap-2">
+                    {genState === GenerationState.GENERATING ? (
+                      <>
+                        <span className="w-4 h-4 border-2 border-red-50 border-t-transparent rounded-full animate-spin" aria-hidden="true" />
+                        <span>TRANSMUTING...</span>
+                      </>
+                    ) : (
+                      'SUMMON ENTITY'
+                    )}
                  </button>
               </form>
             </section>

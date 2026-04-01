@@ -1,0 +1,3 @@
+## 2025-02-12 - Added Loading State to "SUMMON ENTITY" Button
+**Learning:** During image/generation processes in this application, it's common for buttons to become disabled to prevent duplicate submissions. However, disabling the button without visual feedback (like a spinner) and screen reader support (`aria-busy`) creates a confusing experience. Users might wonder if the app is frozen.
+**Action:** Always ensure that disabled primary action buttons during async operations include both a visual loading indicator (e.g., an `animate-spin` SVG/span) and an `aria-busy="true"` attribute to clearly communicate the active background processing state to all users.
