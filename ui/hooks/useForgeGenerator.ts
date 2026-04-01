@@ -56,6 +56,14 @@ export const useForgeGenerator = ({ settings, addArt, updateArt, updateSettings 
     }
   }, [category, updateSettings]);
 
+  useEffect(() => {
+    return () => {
+      if (inspiration && inspiration.url.startsWith('blob:')) {
+        URL.revokeObjectURL(inspiration.url);
+      }
+    };
+  }, [inspiration]);
+
   const generateArt = useCallback(async (e?: React.FormEvent | Event) => {
     if (e) e.preventDefault();
     if (!prompt.trim() || genState === GenerationState.GENERATING) return;
