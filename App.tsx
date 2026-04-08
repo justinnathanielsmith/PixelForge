@@ -143,7 +143,12 @@ const AppContent: React.FC = () => {
                           )}
                        </button>
                        <input ref={refs.fileInputRef} type="file" accept="image/*" onChange={actions.handleImageUpload} className="hidden" />
-                       <textarea value={prompt} onChange={(e) => dispatch({ type: 'SET_PROMPT', payload: e.target.value })} maxLength={MAX_PROMPT_LENGTH} placeholder="Inscribe entity description (e.g. 'Undead Lich in dark robes')..." aria-label="Prompt description" className="flex-1 fantasy-input p-3 text-sm resize-none leading-relaxed focus:bg-stone-950" />
+                       <div className="flex-1 relative flex">
+                         <textarea value={prompt} onChange={(e) => dispatch({ type: 'SET_PROMPT', payload: e.target.value })} maxLength={MAX_PROMPT_LENGTH} placeholder="Inscribe entity description (e.g. 'Undead Lich in dark robes')..." aria-label="Prompt description" className="w-full h-full fantasy-input p-3 text-sm resize-none leading-relaxed focus:bg-stone-950" />
+                         <span aria-hidden="true" className={`absolute bottom-2 right-2 text-[10px] terminal-font ${prompt.length === MAX_PROMPT_LENGTH ? 'text-red-500 font-bold' : 'text-stone-500'}`}>
+                           {prompt.length}/{MAX_PROMPT_LENGTH}
+                         </span>
+                       </div>
                     </div>
                  </div>
                  
@@ -199,8 +204,18 @@ const AppContent: React.FC = () => {
                     )}
                  </div>
 
-                 <button type="submit" disabled={genState === GenerationState.GENERATING || !prompt.trim() || (isSpriteSheet && selectedActions.length === 0)} className="w-full py-4 fantasy-btn bg-red-800 text-red-50 hover:bg-red-700 disabled:opacity-50 transition-all shadow-[0_0_15px_rgba(153,27,27,0.3)] hover:shadow-[0_0_20px_rgba(153,27,27,0.5)]">
-                    {genState === GenerationState.GENERATING ? 'TRANSMUTING...' : 'SUMMON ENTITY'}
+                 <button
+                   type="submit"
+                   disabled={genState === GenerationState.GENERATING || !prompt.trim() || (isSpriteSheet && selectedActions.length === 0)}
+                   aria-busy={genState === GenerationState.GENERATING}
+                   className={`w-full py-4 fantasy-btn bg-red-800 text-red-50 hover:bg-red-700 disabled:opacity-50 transition-all shadow-[0_0_15px_rgba(153,27,27,0.3)] hover:shadow-[0_0_20px_rgba(153,27,27,0.5)] flex items-center justify-center gap-2 ${genState === GenerationState.GENERATING ? 'cursor-not-allowed' : ''}`}
+                 >
+                    {genState === GenerationState.GENERATING ? (
+                      <>
+                        <span className="w-4 h-4 border-2 border-red-200 border-t-transparent rounded-full animate-spin" />
+                        <span>TRANSMUTING...</span>
+                      </>
+                    ) : 'SUMMON ENTITY'}
                  </button>
               </form>
             </section>
