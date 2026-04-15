@@ -9,3 +9,7 @@
 ## 2024-05-24 - [List Rendering Performance in Modals]
 **Learning:** `GalleryModal` rendered large lists of `GeneratedArt` items without memoization. Passing inline arrow functions to `onClick` caused all items to re-render on any state change (like selection).
 **Action:** Always extract list items into `React.memo` components and use `useCallback` for handlers when rendering large lists, especially in interactive modals.
+
+## 2024-05-24 - [Uint8ClampedArray Bounds and Tight Loop Optimizations]
+**Learning:** The lighting loop in `SpritePreview.tsx` was suffering from explicit clamping bounds (`Math.min(255, ...)`) inside tight loops manipulating a `Uint8ClampedArray`. It also repeatedly performed expensive `Math.sqrt` and manual division/modulo operations to determine current coordinates. Furthermore, `Uint8ClampedArray` inherently enforces the 0-255 bound, making `Math.max` and `Math.min` bounds completely redundant and inefficient.
+**Action:** When working on array buffers like `Uint8ClampedArray`, leverage native clamping. For intense rendering loops, prefer manual tracking of coordinate positions (`px`, `py`) to modulo/division, precalculate values outside the loop when possible, and use squared values for early loop termination conditions to avoid multiple square root evaluations.
