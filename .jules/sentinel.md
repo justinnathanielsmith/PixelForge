@@ -42,3 +42,7 @@
 **Vulnerability:** The `generateComposeCode` function in `utils/codeGenerator.ts` embedded the user's prompt directly into a Kotlin string literal (`contentDescription`) without escaping. Malicious prompts containing `"` or `${}` could break syntax or inject arbitrary code.
 **Learning:** Code generation templates that accept user input are injection vectors just like SQL or HTML. Sanitization must be context-aware (e.g., escaping `$` for Kotlin/Java strings).
 **Prevention:** Always sanitize and escape user input before interpolating it into code templates. Added `tests/codeGenerator_security.test.ts` to enforce this.
+## 2026-02-18 - [Insecure Pseudo-Random ID Generation]
+**Vulnerability:** The application used `Math.random()` to generate IDs for toast notifications (`Math.random().toString(36).substring(2, 9)`). `Math.random()` is not cryptographically secure and can generate predictable values or collisions, potentially enabling predictability in generated artifacts.
+**Learning:** Even for non-critical identifiers like UI toast IDs, it is best practice to avoid predictable weak pseudo-random number generators (PRNGs).
+**Prevention:** Use `crypto.randomUUID()` to generate standard v4 UUIDs for identifiers, which uses a cryptographically secure pseudo-random number generator (CSPRNG), ensuring the environment supports it (secure context: HTTPS/localhost).
