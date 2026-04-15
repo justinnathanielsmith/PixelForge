@@ -26,7 +26,7 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   }, []);
 
   const whisper = useCallback((title: string, message?: string, type: ToastType = 'info') => {
-    const id = Math.random().toString(36).substring(2, 9);
+    const id = crypto.randomUUID();
     const newToast = { id, title, message, type };
     setToasts((prev) => [...prev, newToast]);
     
