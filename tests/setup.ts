@@ -19,12 +19,15 @@ if (!globalThis.indexedDB) {
         req.removeEventListener = () => {};
 
         setTimeout(() => {
-             req.result = {
-                objectStoreNames: { contains: () => false },
-                createObjectStore: () => {},
-                addEventListener: () => {},
-                removeEventListener: () => {},
-             };
+             Object.defineProperty(req, 'result', {
+                 value: {
+                    objectStoreNames: { contains: () => false },
+                    createObjectStore: () => {},
+                    addEventListener: () => {},
+                    removeEventListener: () => {},
+                 },
+                 configurable: true
+             });
              if (req.onsuccess) req.onsuccess({ target: req } as any);
         }, 0);
         return req;
