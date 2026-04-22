@@ -143,7 +143,12 @@ const AppContent: React.FC = () => {
                           )}
                        </button>
                        <input ref={refs.fileInputRef} type="file" accept="image/*" onChange={actions.handleImageUpload} className="hidden" />
-                       <textarea value={prompt} onChange={(e) => dispatch({ type: 'SET_PROMPT', payload: e.target.value })} maxLength={MAX_PROMPT_LENGTH} placeholder="Inscribe entity description (e.g. 'Undead Lich in dark robes')..." aria-label="Prompt description" className="flex-1 fantasy-input p-3 text-sm resize-none leading-relaxed focus:bg-stone-950" />
+                       <div className="flex-1 relative flex">
+                         <textarea value={prompt} onChange={(e) => dispatch({ type: 'SET_PROMPT', payload: e.target.value })} maxLength={MAX_PROMPT_LENGTH} placeholder="Inscribe entity description (e.g. 'Undead Lich in dark robes')..." aria-label="Prompt description" className="flex-1 fantasy-input p-3 text-sm resize-none leading-relaxed focus:bg-stone-950" />
+                         <span className="absolute bottom-2 right-2 text-[10px] text-stone-500 pointer-events-none">
+                           {prompt.length}/{MAX_PROMPT_LENGTH}
+                         </span>
+                       </div>
                     </div>
                  </div>
                  
