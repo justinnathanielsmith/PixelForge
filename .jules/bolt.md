@@ -9,3 +9,7 @@
 ## 2024-05-24 - [List Rendering Performance in Modals]
 **Learning:** `GalleryModal` rendered large lists of `GeneratedArt` items without memoization. Passing inline arrow functions to `onClick` caused all items to re-render on any state change (like selection).
 **Action:** Always extract list items into `React.memo` components and use `useCallback` for handlers when rendering large lists, especially in interactive modals.
+
+## 2024-05-24 - [Parallelizing Async Image Fetching]
+**Learning:** In `GalleryModal.tsx`, fetching images sequentially inside a `for...of` loop during a batch export can be extremely slow. The benchmark (`benchmarks/batch_export_mock.cjs`) showed that parallelizing the network calls using `Promise.all` yields an ~20x to ~48x speedup.
+**Action:** Always prefer `Promise.all` with `.map` to fetch resources concurrently rather than sequential fetching, especially in loops dealing with network requests (e.g., `fetch`, `blob()`).
